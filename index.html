@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jenny.BNCO</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Shadows+Into+Light&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Handlee&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+  <nav class="navbar">
+    <h1 class="logo">Jenny.BNCO</h1>
+
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button id="themeToggle" aria-label="Toggle Theme">🌙</button>
+      <button class="menu-toggle" aria-label="Toggle Menu">☰</button>
+    </div>
+
+  </nav>
+</header>
+
+<section id="home" class="section home">
+  <div class="home-container">
+    <div class="home-image">
+      <img id="profileImg" src="assets/profile-light.jpg" alt="Profile Picture">
+    </div>
+
+    <div class="home-text">
+      <h2>Hello, I'm Jenny Bebanco</h2>
+      <p class="bio"><strong>Web Developer | IT Student</strong></p>
+      <p class="tagline">
+        “Turning ideas into clean and functional digital experiences.”
+      </p>
+      <p class="intro">
+        Explore my skills, projects, and growth as a second-year Information Technology student.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <h2>About Me</h2>
+  <p>
+    I am a second-year Bachelor of Science in Information Technology student passionate about web development
+    and software fundamentals. I enjoy building simple but meaningful projects while
+    continuously improving my technical and problem-solving skills.
+  </p>
+  <ul class="about-list">
+    <li><strong>Education:</strong> 2nd Year in BS Information Technology at Easter Visayas State University</li>
+    <li><strong>Interests:</strong> Web Development, UI/UX, Programming</li>
+    <li><strong>Hobbies:</strong> Music, Watching Movies, Reading</li>
+  </ul>
+</section>
+
+<section id="skills" class="section alt">
+  <h2>Skills</h2>
+
+  <div class="skills-grid">
+    <div class="skill-card">
+      <h3>Programming</h3>
+      <p>HTML, CSS, JavaScript, C, Python</p>
+    </div>
+
+    <div class="skill-card">
+      <h3>Tools</h3>
+      <p>Git, GitHub, VS Code, Linux</p>
+    </div>
+
+    <div class="skill-card">
+      <h3>Technical Areas</h3>
+      <p>Web Development, Networking Basics, Databases</p>
+    </div>
+
+    <div class="skill-card">
+      <h3>Soft Skills</h3>
+      <p>Teamwork, Collaboration, Critical Thinking</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="section">
+  <h2>Project</h2>
+
+  <div class="project-feature">
+    <div class="project-card">
+      <div class="project-text">
+        <h3>Personal Portfolio Website</h3>
+        <p>
+          A portfolio showcasing my profile, favorite sport, and ultimate hobby.
+          That I submitted to our subject IT era.
+        </p>
+        <p><strong>Role:</strong> Creator and Designer</p>
+        <p><strong>Tools:</strong> Wix Website Builder</p>
+      </div>
+    </div>
+    
+    <div class="project-image">
+      <img src="assets/project.png" alt="Portfolio Project" id="openProject">
+    </div>
+
+  </div>
+</section>
+
+<div id="projectModal" class="project-modal">
+  <div class="modal-content">
+    <button class="close-modal">&times;</button>
+
+    <div class="modal-slider">
+      <img src="assets/project.png" alt="Project view 1">
+      <img src="assets/project-2.png" alt="Project view 2">
+      <img src="assets/project-3.png" alt="Project view 3">
+      <img src="assets/project-4.png" alt="Project view 4">
+      <img src="assets/project-5.png" alt="Project view 5">
+    </div>
+  </div>
+</div>
+
+
+<section id="contact" class="section alt">
+  <h2>Contact</h2>
+
+  <form class="contact-form" id="contactForm">
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="email" id="email" placeholder="Your Email" required>
+    <textarea id="message" placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+
+  <p id="formStatus" style="text-align:center; margin-top:1rem;"></p>
+
+
+  <div class="contact-info">
+    <p>Email: jenny.bebanco@evsu.edu.ph</p>
+    <p>Number: +639105791698</p>
+    <p>
+      <a href="https://github.com/brownbeautynegra" class="line-md--github-twotone">GitHub</a> |
+      <a href="https://www.instagram.com/jenskpy_01?igsh=aTJqcTZ2MjF6emI3" class="ph--instagram-logo-duotone">Instagram</a> |
+      <a href="https://www.facebook.com/Bebancojenny01#" class="uim--facebook">Facebook</a>
+    </p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 JennyBebanco | Portfolio</p>
+</footer>
+
+
+<script>
+  const toggleBtn = document.getElementById("themeToggle");
+  const profileImg = document.getElementById("profileImg");
+
+  const savedTheme = localStorage.getItem("theme");
+
+  if (savedTheme === "dark") {
+    document.body.classList.add("dark");
+    toggleBtn.textContent = "☀️";
+    profileImg.src = "assets/profile-dark.jpg";
+  }
+
+  function changeProfileImage(newSrc) {
+    profileImg.classList.add("fade-out");
+
+    setTimeout(() => {
+      profileImg.src = newSrc;
+      profileImg.classList.remove("fade-out");
+      profileImg.classList.add("fade-in");
+    }, 200);
+
+    setTimeout(() => {
+      profileImg.classList.remove("fade-in");
+    }, 600);
+  }
+
+  toggleBtn.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+    const isDark = document.body.classList.contains("dark");
+
+    toggleBtn.textContent = isDark ? "☀️" : "🌙";
+    changeProfileImage(
+      isDark ? "assets/profile-dark.jpg" : "assets/profile-light.jpg"
+    );
+
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+  });
+
+  const openProject = document.getElementById("openProject");
+  const modal = document.getElementById("projectModal");
+  const closeModal = document.querySelector(".close-modal");
+
+  openProject.addEventListener("click", () => {
+    modal.classList.add("active");
+  });
+
+  closeModal.addEventListener("click", () => {
+    modal.classList.remove("active");
+  });
+
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) {
+      modal.classList.remove("active");
+    }
+  });
+
+  const contactForm = document.getElementById("contactForm");
+  const statusText = document.getElementById("formStatus");
+
+  contactForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    if (!name || !email || !message) {
+      statusText.textContent = "❌ Please fill in all fields.";
+      statusText.style.color = "red";
+      return;
+    }
+
+    const newMessage = {
+      name,
+      email,
+      message,
+      date: new Date().toLocaleString()
+    };
+
+    const messages =
+      JSON.parse(localStorage.getItem("contactMessages")) || [];
+
+    messages.push(newMessage);
+    localStorage.setItem("contactMessages", JSON.stringify(messages));
+
+    statusText.textContent = "✅ Message sent! I’ll get back to you soon.";
+    statusText.style.color = "green";
+
+    contactForm.reset();
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+  const menuToggle = document.querySelector(".menu-toggle");
+  const navLinks = document.querySelector(".nav-links");
+  const navItems = document.querySelectorAll(".nav-links a");
+
+  if (!menuToggle || !navLinks) return;
+
+  menuToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+  });
+
+  navItems.forEach(link => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("active");
+    });
+  });
+});
+
+
+</script>
+
+
+</body>
+</html>
